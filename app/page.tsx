@@ -155,6 +155,8 @@ export default function Home() {
                   <img
                     src={sized(p.heroPhoto, 256)}
                     alt={`${p.name} flag band`}
+                    width={256}
+                    height={256}
                     style={{
                       width: "100%",
                       height: "100%",
