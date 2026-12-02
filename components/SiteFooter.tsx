@@ -31,6 +31,7 @@ export default function SiteFooter() {
             { label: "Contact", href: "/contact" },
             { label: "Policies", href: "/policies" },
             { label: "FAQ", href: "/faq" },
+            { label: "Your privacy choices", href: "/policies#choices" },
           ].map((link) => (
             <Link
               key={link.label}

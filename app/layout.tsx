@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "../lib/cart-context";
@@ -29,6 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={montserrat.className}>
         <CartProvider>{children}</CartProvider>
+        {/* 2026-12-02: GA4 (G-4RT7YDWSXR) through /analytics.js, the LESARUSS measurement standard (canon-analytics-standard v2):
+            consent by region, Global Privacy Control, Your privacy choices on /policies#choices. Google Analytics only, no pixel. */}
+        <Script src="/analytics.js" strategy="afterInteractive" />
       </body>
     </html>
   );

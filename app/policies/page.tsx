@@ -1,6 +1,7 @@
 import Link from "next/link";
 import NavBar from "../../components/NavBar";
 import SiteFooter from "../../components/SiteFooter";
+import PrivacyChoices from "../../components/PrivacyChoices";
 
 export const metadata = {
   title: "Policies | Flag Bands",
@@ -11,6 +12,7 @@ interface Policy {
   id: string;
   title: string;
   body: string[];
+  choices?: boolean;
 }
 
 const POLICIES: Policy[] = [
@@ -34,10 +36,19 @@ const POLICIES: Policy[] = [
     id: "privacy",
     title: "Privacy Policy",
     body: [
-      "We collect only what's needed to fulfill your order: your name, email, shipping address, and payment information.",
+      "For orders, we collect only what's needed to fulfill them: your name, email, shipping address, and payment information.",
       "Payment is processed securely by Stripe, we never see or store your full card number. Order and account records are kept in our database so you can view your order history from your account dashboard.",
+      "We use Google Analytics to count visits to this site and see which pages help people. Its cookies keep that data for 14 months. It is not used for advertising, and Google Signals is off. In the European Union, the UK and Switzerland we ask first, and nothing is measured until you say yes. If your browser sends a Global Privacy Control signal, we honor it.",
       "We don't sell or rent your information to third parties. If you'd like a copy of your data or want your account removed, email hello@flagbands.com.",
     ],
+  },
+  {
+    id: "choices",
+    title: "Your Privacy Choices",
+    body: [
+      "You can turn Google Analytics off for this browser, and back on, with the switch below. You can also block it with your browser settings or Google's opt-out add-on.",
+    ],
+    choices: true,
   },
   {
     id: "terms",
@@ -68,7 +79,7 @@ export default function PoliciesPage() {
         >
           Policies
         </h1>
-        <p style={{ fontSize: 15, color: "var(--fb-text-muted)", marginBottom: 16 }}>Last updated July 26, 2026.</p>
+        <p style={{ fontSize: 15, color: "var(--fb-text-muted)", marginBottom: 16 }}>Last updated December 2, 2026.</p>
         <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--fb-text-secondary)", maxWidth: 640, marginBottom: 16 }}>
           Return, shipping, privacy, and terms of service, all in one place. Have a question this page doesn&apos;t
           answer? Reach us at{" "}
@@ -130,6 +141,8 @@ export default function PoliciesPage() {
                 {p}
               </p>
             ))}
+            {/* canon-analytics-standard v2 (Sean, 2026-11-30): the opt-out, linked from the footer as Your privacy choices. */}
+            {policy.choices && <PrivacyChoices />}
           </section>
         ))}
       </main>
